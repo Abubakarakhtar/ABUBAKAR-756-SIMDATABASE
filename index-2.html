@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Abubakar Database Pro - Premium SIM Information Platform" />
+    <meta name="keywords" content="SIM Database, CNIC Search, Mobile Number Search, Pakistan SIM Data" />
+    <meta name="author" content="Abubakar Technologies" />
+    <meta name="robots" content="index, follow" />
+    <title>Abubakar Database Pro</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- html2canvas for image export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        /* ============================================================
+                   ULTRA PREMIUM FULL SCREEN THEME
+                   ============================================================ */
+        
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #080C1A;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        
+        /* ===== FULL SCREEN BACKGROUND ===== */
+        body {
+            background: radial-gradient(ellipse at 20% 50%, rgba(108, 60, 225, 0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 50%, rgba(0, 212, 170, 0.06) 0%, transparent 60%),
+                        radial-gradient(ellipse at 50% 100%, rgba(255, 215, 0, 0.04) 0%, transparent 50%),
+                        #080C1A;
+            padding: 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        
+        /* ===== MAIN CONTAINER ===== */
+        .app-container {
+            width: 100%;
+            max-width: 1440px;
+            min-height: 100vh;
+            padding: 20px 24px 24px 24px;
+            position: relative;
+        }
+        
+        /* ===== PREMIUM CARD - FULL WIDTH ===== */
+        .premium-card {
+            width: 100%;
+            background: rgba(16, 24, 48, 0.75);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 28px;
+            padding: 28px 32px 32px 32px;
+            box-shadow: 0 30px 80px -12px rgba(0, 0, 0, 0.9),
+                        0 0 0 1px rgba(255, 255, 255, 0.04),
+                        inset 0 1px 0 rgba(255,255,255,0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+            overflow: hidden;
+            min-height: calc(100vh - 40px);
+        }
+        
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(108, 60, 225, 0.03), transparent 50%);
+            pointer-events: none;
+            animation: rotateBg 50s linear infinite;
+        }
+        
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(108, 60, 225, 0.3);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(-6deg) scale(1.05);
+        }
+        
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+        }
+        .logo-text span {
+            font-size: 10px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.35);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn-premium {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 28px rgba(108, 60, 225, 0.3);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-premium:hover::after {
+            left: 100%;
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(108, 60, 225, 0.4);
+        }
+        
+        .btn-premium:active {
+            transform: scale(0.97);
+        }
+        
+        .btn-glass {
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 60px;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(108, 60, 225, 0.3);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+        
+        .btn-glass.active {
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 20px rgba(108, 60, 225, 0.25);
+        }
+        
+        .btn-glass-gold {
+            border-color: rgba(255, 215, 0, 0.15);
+            color: #FFD700;
+        }
+        .btn-glass-gold:hover {
+            background: rgba(255, 215, 0, 0.08);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-glass-danger {
+            border-color: rgba(255, 107, 107, 0.15);
+            color: #FF6B6B;
+        }
+        .btn-glass-danger:hover {
+            background: rgba(255, 107, 107, 0.08);
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+        
+        .btn-icon {
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-size: 16px;
+        }
+        
+        /* ===== BADGES ===== */
+        .badge-premium {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            border-radius: 60px;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            box-shadow: 0 4px 16px rgba(108, 60, 225, 0.2);
+        }
+        
+        .badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.15);
+            border-radius: 60px;
+            color: #00D4AA;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        
+        .badge-live::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #00D4AA;
+            border-radius: 50%;
+            animation: pulse-dot 1.5s ease-in-out infinite;
+            box-shadow: 0 0 12px rgba(0, 212, 170, 0.3);
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.7); }
+        }
+        
+        /* ===== STATS ROW ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .stat-box:hover {
+            border-color: rgba(108, 60, 225, 0.2);
+            transform: translateY(-2px);
+            background: rgba(108, 60, 225, 0.03);
+        }
+        
+        .stat-box .number {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .stat-box .label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        
+        .stat-box .sub {
+            font-size: 10px;
+            color: rgba(255,255,255,0.25);
+            margin-top: 1px;
+        }
+        
+        /* ===== SEARCH AREA ===== */
+        .search-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .search-wrapper {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+        
+        .search-wrapper .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.25);
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-wrapper input {
+            width: 100%;
+            padding: 16px 20px 16px 52px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.06);
+            border-radius: 60px;
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .search-wrapper input:focus {
+            border-color: #6C3CE1;
+            box-shadow: 0 0 0 6px rgba(108, 60, 225, 0.06);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        
+        .search-wrapper input:focus + .search-icon {
+            color: #6C3CE1;
+        }
+        
+        .search-wrapper input::placeholder {
+            color: rgba(255,255,255,0.25);
+            font-weight: 400;
+        }
+        
+        .search-type {
+            display: flex;
+            gap: 3px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            align-items: center;
+        }
+        
+        .search-type button {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.4);
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .search-type button.active {
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            color: white;
+            box-shadow: 0 4px 16px rgba(108, 60, 225, 0.25);
+        }
+        
+        .search-type button:hover:not(.active) {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* ===== BULK SEARCH ===== */
+        .bulk-search-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .bulk-search-area .hint {
+            color: rgba(255,255,255,0.25);
+            font-size: 11px;
+            font-weight: 400;
+        }
+        
+        /* ===== SAVED SEARCHES ===== */
+        .saved-searches {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding: 6px 0 12px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .saved-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px 5px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 60px;
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .saved-tag:hover {
+            border-color: rgba(108, 60, 225, 0.2);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            background: rgba(108, 60, 225, 0.05);
+        }
+        
+        .saved-tag .remove {
+            color: rgba(255,255,255,0.2);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .saved-tag .remove:hover {
+            color: #FF6B6B;
+            transform: scale(1.2);
+        }
+        
+        /* ===== FILTERS BAR ===== */
+        .filters-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding: 14px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+            z-index: 2;
+            align-items: center;
+        }
+        
+        .filters-bar select {
+            padding: 9px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 60px;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.3)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 38px;
+        }
+        
+        .filters-bar select:focus {
+            border-color: #6C3CE1;
+            box-shadow: 0 0 0 4px rgba(108, 60, 225, 0.06);
+        }
+        
+        .filters-bar select option {
+            background: #0C1428;
+            color: #FFFFFF;
+        }
+        
+        /* ===== RESULTS ===== */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .results-header .count {
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .results-header .count span {
+            font-weight: 700;
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .export-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        /* ===== RECORD CARDS ===== */
+        .record-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .record-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #6C3CE1, #00D4AA);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .record-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(108, 60, 225, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .record-card:hover::before {
+            opacity: 1;
+        }
+        
+        .record-card .record-actions {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            display: flex;
+            gap: 6px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .record-card:hover .record-actions {
+            opacity: 1;
+        }
+        
+        .record-card .record-number {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.1);
+        }
+        
+        .record-card:hover .record-number {
+            display: none;
+        }
+        
+        .record-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px 24px;
+        }
+        
+        .data-line {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        
+        .data-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.25);
+            font-weight: 700;
+        }
+        
+        .data-value {
+            color: #FFFFFF;
+            font-weight: 500;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+        
+        /* ===== COPY BUTTON ===== */
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255,255,255,0.3);
+            padding: 3px 14px;
+            border-radius: 60px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(108, 60, 225, 0.1);
+            color: #9B7BFF;
+            border-color: rgba(108, 60, 225, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .copy-btn.copied {
+            background: rgba(0, 212, 170, 0.1);
+            color: #00D4AA;
+            border-color: rgba(0, 212, 170, 0.2);
+        }
+        
+        /* ===== NETWORK BADGES ===== */
+        .network-badge {
+            display: inline-block;
+            padding: 3px 16px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.2px;
+        }
+        .network-jazz { background: rgba(0, 200, 100, 0.12); color: #6FCF97; border: 1px solid rgba(0,200,100,0.1); }
+        .network-zong { background: rgba(255, 107, 53, 0.12); color: #FF6B35; border: 1px solid rgba(255,107,53,0.1); }
+        .network-telenor { background: rgba(0, 150, 255, 0.12); color: #4DA6FF; border: 1px solid rgba(0,150,255,0.1); }
+        .network-ufone { background: rgba(255, 215, 0, 0.12); color: #FFD700; border: 1px solid rgba(255,215,0,0.1); }
+        .network-default { background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.05); }
+        
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .pagination button {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            color: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            min-width: 40px;
+        }
+        
+        .pagination button:hover:not(:disabled):not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+            color: #FFFFFF;
+            border-color: rgba(108, 60, 225, 0.15);
+        }
+        
+        .pagination button.active {
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(108, 60, 225, 0.2);
+        }
+        
+        .pagination button:disabled {
+            opacity: 0.15;
+            cursor: not-allowed;
+        }
+        
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+        }
+        
+        .toast {
+            padding: 14px 22px;
+            border-radius: 16px;
+            background: rgba(16, 24, 48, 0.92);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 500;
+            animation: slideInToast 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+            border-left: 3px solid #6C3CE1;
+        }
+        
+        .toast.success { border-left-color: #00D4AA; }
+        .toast.error { border-left-color: #FF6B6B; }
+        .toast.info { border-left-color: #6C3CE1; }
+        .toast.warning { border-left-color: #FFD700; }
+        
+        .toast i { font-size: 18px; }
+        .toast.success i { color: #00D4AA; }
+        .toast.error i { color: #FF6B6B; }
+        .toast.info i { color: #6C3CE1; }
+        .toast.warning i { color: #FFD700; }
+        
+        @keyframes slideInToast {
+            0% { transform: translateX(120%) scale(0.9); opacity: 0; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+        
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .empty-state .icon {
+            font-size: 64px;
+            color: rgba(255,255,255,0.05);
+            margin-bottom: 16px;
+        }
+        .empty-state h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 6px;
+        }
+        .empty-state p {
+            color: rgba(255,255,255,0.2);
+            font-size: 14px;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+        
+        /* ===== SKELETON ===== */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.8s infinite;
+            border-radius: 6px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 32px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .footer-brand .logo-mini {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        
+        .footer-brand span {
+            font-weight: 700;
+            font-size: 13px;
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.25);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        
+        .footer-links a:hover {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 22px 8px 18px;
+            background: rgba(37, 211, 102, 0.06);
+            border: 1px solid rgba(37, 211, 102, 0.1);
+            border-radius: 60px;
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .whatsapp-btn:hover {
+            background: rgba(37, 211, 102, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.08);
+        }
+        
+        .whatsapp-btn i {
+            font-size: 24px;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .premium-card { padding: 24px; }
+        }
+        
+        @media (max-width: 768px) {
+            .app-container { padding: 12px; }
+            .premium-card { padding: 16px; border-radius: 20px; min-height: auto; }
+            .header { flex-direction: column; align-items: stretch; gap: 12px; }
+            .logo-text h1 { font-size: 22px; }
+            .header-actions { justify-content: space-between; flex-wrap: wrap; }
+            .search-area { flex-direction: column; }
+            .search-type { width: 100%; justify-content: center; }
+            .search-type button { flex: 1; text-align: center; padding: 8px 12px; font-size: 11px; justify-content: center; }
+            .btn-premium { width: 100%; justify-content: center; }
+            .record-grid { grid-template-columns: 1fr; }
+            .filters-bar { flex-direction: column; }
+            .filters-bar select { width: 100%; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .stats-row .stat-box { padding: 12px 16px; }
+            .stat-box .number { font-size: 22px; }
+            .footer { flex-direction: column; align-items: stretch; text-align: center; }
+            .footer-brand { justify-content: center; }
+            .footer-links { justify-content: center; }
+            .whatsapp-btn { justify-content: center; }
+            .export-actions { width: 100%; }
+            .export-actions .btn-glass { flex: 1; justify-content: center; font-size: 11px; padding: 8px 10px; }
+            .results-header { flex-direction: column; align-items: stretch; text-align: center; }
+            .toast-container { left: 12px; right: 12px; max-width: 100%; }
+            .bulk-search-area { flex-direction: column; align-items: stretch; }
+            .saved-searches { justify-content: center; }
+            .record-card .record-actions { opacity: 1; position: relative; top: auto; right: auto; justify-content: flex-end; margin-top: 10px; }
+            .record-card .record-number { display: none; }
+        }
+        
+        @media (max-width: 480px) {
+            .premium-card { padding: 12px; border-radius: 16px; }
+            .logo-icon { width: 38px; height: 38px; font-size: 18px; }
+            .logo-text h1 { font-size: 18px; }
+            .record-card { padding: 14px; }
+            .data-value { font-size: 13px; }
+            .copy-btn { font-size: 10px; padding: 2px 10px; }
+            .pagination button { padding: 6px 12px; font-size: 11px; min-width: 34px; }
+            .badge-premium { font-size: 9px; padding: 4px 12px; }
+            .btn-glass { font-size: 11px; padding: 6px 12px; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .stat-box { padding: 10px 12px; }
+            .stat-box .number { font-size: 18px; }
+            .stat-box .label { font-size: 8px; }
+        }
+        
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(135deg, #6C3CE1, #00D4AA);
+            border-radius: 60px;
+        }
+        
+        /* ===== IMAGE EXPORT OVERLAY ===== */
+        .export-image-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(20px);
+            z-index: 99998;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        
+        .export-image-overlay.active {
+            display: flex;
+        }
+        
+        .export-image-content {
+            background: #0C1428;
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+            position: relative;
+        }
+        
+        .export-image-content .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: rgba(255,255,255,0.05);
+            border: none;
+            color: rgba(255,255,255,0.4);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .export-image-content .close-btn:hover {
+            background: rgba(255,107,107,0.1);
+            color: #FF6B6B;
+        }
+        
+        .export-preview {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .export-preview img {
+            width: 100%;
+            display: block;
+        }
+        
+        .export-actions-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .export-actions-row .btn-premium {
+            flex: 1;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- ===== IMAGE EXPORT OVERLAY ===== -->
+    <div class="export-image-overlay" id="exportOverlay">
+        <div class="export-image-content">
+            <button class="close-btn" onclick="closeExportPreview()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 style="color:#FFFFFF; font-size:18px; margin-bottom:12px;">
+                <i class="fas fa-image" style="color:#6C3CE1;"></i> Export Preview
+            </h3>
+            <div class="export-preview" id="exportPreviewContainer">
+                <!-- Image will be rendered here -->
+            </div>
+            <div class="export-actions-row">
+                <button class="btn-premium" onclick="downloadExportedImage()">
+                    <i class="fas fa-download"></i> Download PNG
+                </button>
+                <button class="btn-glass" onclick="closeExportPreview()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="app-container">
+        <div class="premium-card">
+            <!-- ===== HEADER ===== -->
+            <header class="header">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><i class="fas fa-database"></i></div>
+                    <div class="logo-text">
+                        <h1>Abubakar Database</h1>
+                        <span>Premium SIM Information Platform</span>
+                    </div>
+                </a>
+                <div class="header-actions">
+                    <span class="badge-live"><i class="fas fa-circle"></i> Live</span>
+                    <span class="badge-premium"><i class="fas fa-crown"></i> Premium</span>
+                    <button class="btn-glass btn-icon" onclick="showToast('🚀 Welcome to Abubakar Pro!', 'success')">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- ===== STATS ROW ===== -->
+            <div class="stats-row" id="statsRow">
+                <div class="stat-box">
+                    <div class="number" id="totalRecords">0</div>
+                    <div class="label">Total Records</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="uniqueNetworks">—</div>
+                    <div class="label">Networks Found</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="searchCount">0</div>
+                    <div class="label">Searches Today</div>
+                    <div class="sub" id="lastSearch">—</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="historyCount">0</div>
+                    <div class="label">Search History</div>
+                    <div class="sub">Saved locally</div>
+                </div>
+            </div>
+            
+            <!-- ===== SEARCH AREA ===== -->
+            <div class="search-area">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Enter CNIC or Mobile Number..." value="3620357585615" />
+                </div>
+                <div class="search-type" id="searchType">
+                    <button class="active" data-type="cnic"><i class="fas fa-id-card"></i></button>
+                    <button data-type="mobile"><i class="fas fa-phone"></i></button>
+                </div>
+                <button class="btn-premium" id="fetchBtn">
+                    <i class="fas fa-rocket"></i> Search
+                </button>
+            </div>
+            
+            <!-- ===== BULK SEARCH ===== -->
+            <div class="bulk-search-area">
+                <button class="btn-glass" onclick="document.getElementById('csvUpload').click()">
+                    <i class="fas fa-upload"></i> Bulk Upload
+                </button>
+                <input type="file" id="csvUpload" accept=".csv" style="display:none" onchange="handleBulkUpload(event)" />
+                <span class="hint"><i class="fas fa-info-circle"></i> Upload CSV with one CNIC per line</span>
+                <button class="btn-glass btn-glass-danger" onclick="clearAllSearches()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+            
+            <!-- ===== SAVED SEARCHES ===== -->
+            <div class="saved-searches" id="savedSearches"></div>
+            
+            <!-- ===== FILTERS BAR ===== -->
+            <div class="filters-bar" id="filtersBar">
+                <select id="networkFilter">
+                    <option value="all">🌐 All Networks</option>
+                    <option value="Jazz">📶 Jazz</option>
+                    <option value="Zong">📶 Zong</option>
+                    <option value="Telenor">📶 Telenor</option>
+                    <option value="Ufone">📶 Ufone</option>
+                </select>
+                <select id="cityFilter">
+                    <option value="all">🏙️ All Cities</option>
+                    <option value="Lahore">Lahore</option>
+                    <option value="Karachi">Karachi</option>
+                    <option value="Islamabad">Islamabad</option>
+                    <option value="Rawalpindi">Rawalpindi</option>
+                    <option value="Faisalabad">Faisalabad</option>
+                    <option value="Multan">Multan</option>
+                    <option value="Peshawar">Peshawar</option>
+                    <option value="Quetta">Quetta</option>
+                </select>
+                <select id="sortFilter">
+                    <option value="default">📊 Sort: Default</option>
+                    <option value="name">👤 Name (A-Z)</option>
+                    <option value="mobile">📱 Mobile (A-Z)</option>
+                    <option value="network">📶 Network (A-Z)</option>
+                </select>
+                <select id="limitFilter">
+                    <option value="5">5 per page</option>
+                    <option value="10" selected>10 per page</option>
+                    <option value="25">25 per page</option>
+                    <option value="50">50 per page</option>
+                </select>
+                <button class="btn-glass" onclick="clearFilters()">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+                <button class="btn-glass" onclick="showHistory()">
+                    <i class="fas fa-clock"></i> History
+                </button>
+            </div>
+            
+            <!-- ===== RESULTS HEADER ===== -->
+            <div class="results-header">
+                <div class="count">
+                    <i class="fas fa-list-ul"></i> Showing <span id="showingCount">0</span> records
+                </div>
+                <div class="export-actions">
+                    <button class="btn-glass" onclick="exportCSV()">
+                        <i class="fas fa-file-csv"></i> CSV
+                    </button>
+                    <button class="btn-glass" onclick="exportExcel()">
+                        <i class="fas fa-file-excel"></i> Excel
+                    </button>
+                    <button class="btn-glass" onclick="exportPDF()">
+                        <i class="fas fa-file-pdf"></i> PDF
+                    </button>
+                    <button class="btn-glass" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+            
+            <!-- ===== RESULTS CONTAINER ===== -->
+            <div id="resultsContainer">
+                <div class="empty-state">
+                    <div class="icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h3>Ready to Search</h3>
+                    <p>Enter a CNIC or mobile number to fetch SIM data instantly</p>
+                </div>
+            </div>
+            
+            <!-- ===== PAGINATION ===== -->
+            <div class="pagination" id="pagination"></div>
+            
+            <!-- ===== FOOTER ===== -->
+            <footer class="footer">
+                <div class="footer-brand">
+                    <div class="logo-mini"><i class="fas fa-database"></i></div>
+                    <span>Abubakar Database Pro</span>
+                    <span style="font-size:10px;color:rgba(255,255,255,0.15);font-weight:400;">v5.0</span>
+                </div>
+                <div class="footer-links">
+                    <a onclick="showToast('📚 API Documentation coming soon!', 'info')">
+                        <i class="fas fa-code"></i> API
+                    </a>
+                    <a onclick="showToast('📧 Support: support@abubakar.com', 'info')">
+                        <i class="fas fa-headset"></i> Support
+                    </a>
+                    <a onclick="showToast('📜 Terms of Service', 'info')">
+                        <i class="fas fa-gavel"></i> Terms
+                    </a>
+                    <a href="#" class="whatsapp-btn" id="whatsappLink" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Join Channel</span>
+                    </a>
+                    <span style="color:rgba(255,255,255,0.15);font-size:11px;" id="currentTime"></span>
+                </div>
+            </footer>
+        </div>
+    </div>
+    
+    <!-- ===== LIBRARIES ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        // ================================================================
+        //  BRAND CONFIGURATION
+        // ================================================================
+        const BRAND = {
+            name: 'Abubakar Database',
+            shortName: 'Abubakar',
+            version: '5.0',
+            supportEmail: 'support@abubakar.com',
+            whatsappLink: 'https://whatsapp.com/channel/0029Vb7G4gu6rsQw5WOx103r', // CHANGE THIS
+            apiBase: 'https://sim-info-api.wasif-ali.workers.dev/',
+            company: 'Abubakar Technologies',
+            year: new Date().getFullYear()
+        };
+        
+        // ================================================================
+        //  STATE
+        // ================================================================
+        let allRecords = [];
+        let filteredRecords = [];
+        let currentPage = 1;
+        let itemsPerPage = 10;
+        let currentSearchType = 'cnic';
+        let searchHistory = JSON.parse(localStorage.getItem('abubakar_history') || '[]');
+        let searchCount = parseInt(localStorage.getItem('abubakar_searchCount') || '0');
+        let savedSearches = JSON.parse(localStorage.getItem('abubakar_saved') || '[]');
+        let bulkResults = [];
+        let exportedImageData = null;
+        let currentExportIndex = -1;
+        
+        // ================================================================
+        //  DOM REFS
+        // ================================================================
+        const $ = id => document.getElementById(id);
+        const searchInput = $('searchInput');
+        const fetchBtn = $('fetchBtn');
+        const resultsContainer = $('resultsContainer');
+        const pagination = $('pagination');
+        const totalRecords = $('totalRecords');
+        const uniqueNetworks = $('uniqueNetworks');
+        const searchCountEl = $('searchCount');
+        const lastSearch = $('lastSearch');
+        const historyCount = $('historyCount');
+        const showingCount = $('showingCount');
+        const networkFilter = $('networkFilter');
+        const cityFilter = $('cityFilter');
+        const sortFilter = $('sortFilter');
+        const limitFilter = $('limitFilter');
+        const whatsappLink = $('whatsappLink');
+        const currentTime = $('currentTime');
+        const savedSearchesContainer = $('savedSearches');
+        const exportOverlay = $('exportOverlay');
+        const exportPreviewContainer = $('exportPreviewContainer');
+        
+        // ===== SET BRAND =====
+        whatsappLink.href = BRAND.whatsappLink;
+        
+        // ================================================================
+        //  TOAST SYSTEM
+        // ================================================================
+        function showToast(message, type = 'info', duration = 3500) {
+            const container = $('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { 
+                success: 'fa-check-circle', 
+                error: 'fa-exclamation-circle', 
+                info: 'fa-info-circle',
+                warning: 'fa-exclamation-triangle'
+            };
+            toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.transform = 'translateX(120%)';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 400);
+            }, duration);
+        }
+        
+        // ================================================================
+        //  SAVED SEARCHES
+        // ================================================================
+        function renderSavedSearches() {
+            if (savedSearches.length === 0) {
+                savedSearchesContainer.innerHTML = '';
+                return;
+            }
+            let html = '';
+            savedSearches.forEach((query, index) => {
+                html += `
+                    <span class="saved-tag" onclick="searchSaved('${query}')">
+                        <i class="fas fa-bookmark" style="color:#FFD700;"></i>
+                        ${query}
+                        <span class="remove" onclick="event.stopPropagation(); removeSaved(${index})">
+                            <i class="fas fa-times"></i>
+                        </span>
+                    </span>
+                `;
+            });
+            savedSearchesContainer.innerHTML = html;
+        }
+        
+        function saveCurrentSearch() {
+            const query = searchInput.value.trim();
+            if (!query) {
+                showToast('Please enter a search query first', 'warning');
+                return;
+            }
+            if (!savedSearches.includes(query)) {
+                savedSearches.push(query);
+                localStorage.setItem('abubakar_saved', JSON.stringify(savedSearches));
+                renderSavedSearches();
+                showToast('⭐ Search saved!', 'success');
+            } else {
+                showToast('Already saved!', 'info');
+            }
+        }
+        
+        function removeSaved(index) {
+            savedSearches.splice(index, 1);
+            localStorage.setItem('abubakar_saved', JSON.stringify(savedSearches));
+            renderSavedSearches();
+            showToast('🗑️ Removed from saved', 'info');
+        }
+        
+        function searchSaved(query) {
+            searchInput.value = query;
+            fetchData(query);
+        }
+        
+        // ================================================================
+        //  BULK SEARCH
+        // ================================================================
+        function handleBulkUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const lines = e.target.result.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 10 && /^\d+$/.test(line));
+                
+                if (lines.length === 0) {
+                    showToast('No valid CNICs found in CSV', 'error');
+                    return;
+                }
+                
+                showToast(`📤 Processing ${lines.length} CNICs...`, 'info');
+                processBulkSearch(lines);
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+        
+        async function processBulkSearch(cnicList) {
+            bulkResults = [];
+            let processed = 0;
+            
+            for (const cnic of cnicList) {
+                try {
+                    const response = await fetch(`${BRAND.apiBase}?search=${encodeURIComponent(cnic)}`);
+                    const data = await response.json();
+                    if (data.success && data.records) {
+                        bulkResults.push(...data.records);
+                    }
+                } catch (error) {
+                    console.error('Bulk search error:', error);
+                }
+                processed++;
+                if (processed % 5 === 0) {
+                    showToast(`⏳ Processed ${processed}/${cnicList.length}`, 'info');
+                }
+            }
+            
+            if (bulkResults.length > 0) {
+                allRecords = bulkResults;
+                showToast(`✅ Bulk complete! Found ${allRecords.length} records`, 'success');
+                applyFiltersAndRender();
+            } else {
+                showToast('No results found in bulk search', 'error');
+            }
+        }
+        
+        // ================================================================
+        //  CLEAR ALL
+        // ================================================================
+        function clearAllSearches() {
+            if (confirm('Are you sure you want to clear all data?')) {
+                allRecords = [];
+                filteredRecords = [];
+                bulkResults = [];
+                renderEmptyState('Cleared', 'All data has been cleared');
+                totalRecords.textContent = '0';
+                uniqueNetworks.textContent = '—';
+                showingCount.textContent = '0';
+                pagination.innerHTML = '';
+                showToast('🧹 All data cleared', 'info');
+            }
+        }
+        
+        // ================================================================
+        //  FETCH DATA
+        // ================================================================
+        async function fetchData(query) {
+            const cleanQuery = query?.trim();
+            if (!cleanQuery) {
+                showToast('Please enter a search value', 'error');
+                return;
+            }
+            
+            if (currentSearchType === 'cnic' && !/^\d{13,15}$/.test(cleanQuery.replace(/\s/g,''))) {
+                showToast('Please enter a valid CNIC (13-15 digits)', 'error');
+                return;
+            }
+            if (currentSearchType === 'mobile' && !/^\d{10,13}$/.test(cleanQuery.replace(/\s/g,''))) {
+                showToast('Please enter a valid mobile number', 'error');
+                return;
+            }
+            
+            // Show loading
+            resultsContainer.innerHTML = `
+                <div class="record-card">
+                    <div class="record-grid">
+                        ${Array(5).fill(0).map(() => `
+                            <div class="data-line">
+                                <div class="skeleton" style="height:8px;width:40px;margin-bottom:4px;"></div>
+                                <div class="skeleton" style="height:18px;width:85%;"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            pagination.innerHTML = '';
+            
+            try {
+                const apiUrl = `${BRAND.apiBase}?search=${encodeURIComponent(cleanQuery)}`;
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                
+                if (data.success && Array.isArray(data.records) && data.records.length > 0) {
+                    allRecords = data.records;
+                    saveSearchHistory(cleanQuery, allRecords.length);
+                    searchCount++;
+                    localStorage.setItem('abubakar_searchCount', String(searchCount));
+                    searchCountEl.textContent = searchCount;
+                    lastSearch.textContent = new Date().toLocaleTimeString();
+                    showToast(`✅ Found ${allRecords.length} records!`, 'success');
+                    applyFiltersAndRender();
+                } else {
+                    allRecords = [];
+                    showToast('No records found', 'error');
+                    renderEmptyState('No Results Found', 'Try a different search term');
+                }
+            } catch (error) {
+                showToast('Error: ' + error.message, 'error');
+                renderEmptyState('Connection Error', 'Please check your internet');
+            }
+        }
+        
+        // ================================================================
+        //  SEARCH HISTORY
+        // ================================================================
+        function saveSearchHistory(query, count) {
+            const entry = { query, type: currentSearchType, count, timestamp: new Date().toISOString() };
+            searchHistory.unshift(entry);
+            if (searchHistory.length > 50) searchHistory.pop();
+            localStorage.setItem('abubakar_history', JSON.stringify(searchHistory));
+            historyCount.textContent = searchHistory.length;
+        }
+        
+        function showHistory() {
+            if (searchHistory.length === 0) {
+                showToast('No search history yet', 'info');
+                return;
+            }
+            let msg = '📜 Recent Searches:\n\n';
+            searchHistory.slice(0, 10).forEach((h, i) => {
+                const date = new Date(h.timestamp).toLocaleString();
+                msg += `${i+1}. ${h.query} (${h.count} records)\n   ${date}\n\n`;
+            });
+            if (searchHistory.length > 10) msg += `\n... and ${searchHistory.length - 10} more`;
+            showToast(msg, 'info', 6000);
+        }
+        
+        // ================================================================
+        //  FILTERS & RENDER
+        // ================================================================
+        function applyFiltersAndRender() {
+            let records = [...allRecords];
+            
+            const network = networkFilter.value;
+            if (network !== 'all') {
+                records = records.filter(r => r.network === network);
+            }
+            
+            const city = cityFilter.value;
+            if (city !== 'all') {
+                records = records.filter(r => {
+                    const address = (r.address || '').toLowerCase();
+                    return address.includes(city.toLowerCase());
+                });
+            }
+            
+            const sort = sortFilter.value;
+            if (sort === 'name') records.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+            else if (sort === 'mobile') records.sort((a, b) => (a.mobile || '').localeCompare(b.mobile || ''));
+            else if (sort === 'network') records.sort((a, b) => (a.network || '').localeCompare(b.network || ''));
+            
+            filteredRecords = records;
+            totalRecords.textContent = allRecords.length;
+            const networks = [...new Set(allRecords.map(r => r.network).filter(Boolean))];
+            uniqueNetworks.textContent = networks.length > 0 ? networks.join(', ') : '—';
+            renderRecords();
+        }
+        
+        function clearFilters() {
+            networkFilter.value = 'all';
+            cityFilter.value = 'all';
+            sortFilter.value = 'default';
+            limitFilter.value = '10';
+            itemsPerPage = 10;
+            currentPage = 1;
+            applyFiltersAndRender();
+            showToast('🔄 Filters reset', 'info');
+        }
+        
+        // ================================================================
+        //  RENDER RECORDS
+        // ================================================================
+        function renderRecords() {
+            const total = filteredRecords.length;
+            if (total === 0) {
+                renderEmptyState('No Records', 'Try adjusting your filters or search again');
+                return;
+            }
+            itemsPerPage = parseInt(limitFilter.value);
+            const totalPages = Math.ceil(total / itemsPerPage);
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = Math.min(start + itemsPerPage, total);
+            const pageItems = filteredRecords.slice(start, end);
+            showingCount.textContent = `${start + 1}-${end} of ${total}`;
+            
+            let html = '';
+            pageItems.forEach((record, idx) => {
+                const globalIdx = start + idx + 1;
+                const fields = [
+                    { label: 'Full Name', value: record.name || 'N/A', key: 'name' },
+                    { label: 'Mobile Number', value: record.mobile || 'N/A', key: 'mobile' },
+                    { label: 'CNIC', value: record.cnic || 'N/A', key: 'cnic' },
+                    { label: 'Address', value: record.address || 'N/A', key: 'address' },
+                    { label: 'Network', value: record.network || 'N/A', key: 'network' }
+                ];
+                let gridItems = '';
+                fields.forEach(field => {
+                    const isNetwork = field.key === 'network';
+                    let valueDisplay = field.value;
+                    if (isNetwork) {
+                        const netClass = `network-${field.value.toLowerCase()}`;
+                        valueDisplay = `<span class="network-badge ${netClass}">${field.value}</span>`;
+                    }
+                    gridItems += `
+                        <div class="data-line">
+                            <span class="data-label">${field.label}</span>
+                            <div class="data-value">
+                                <span>${valueDisplay}</span>
+                                <button class="copy-btn" data-copy="${field.value}">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `
+                    <div class="record-card" id="record-${globalIdx}">
+                        <span class="record-number">#${globalIdx}</span>
+                        <div class="record-actions">
+                            <button class="btn-glass btn-icon" onclick="exportSingleImage(${globalIdx})" style="width:32px;height:32px;font-size:12px;padding:0;" title="Export as Image">
+                                <i class="fas fa-image"></i>
+                            </button>
+                        </div>
+                        <div class="record-grid">${gridItems}</div>
+                    </div>
+                `;
+            });
+            
+            resultsContainer.innerHTML = html;
+            
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const text = this.dataset.copy;
+                    if (!text || text === 'N/A') {
+                        showToast('Nothing to copy', 'error');
+                        return;
+                    }
+                    if (navigator.clipboard?.writeText) {
+                        navigator.clipboard.writeText(text).then(() => {
+                            this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                            this.classList.add('copied');
+                            showToast(`📋 Copied: ${text.substring(0, 30)}${text.length > 30 ? '...' : ''}`, 'success');
+                            setTimeout(() => {
+                                this.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                                this.classList.remove('copied');
+                            }, 2000);
+                        }).catch(() => fallbackCopy(text, this));
+                    } else {
+                        fallbackCopy(text, this);
+                    }
+                });
+            });
+            renderPagination(totalPages);
+        }
+        
+        function fallbackCopy(text, btn) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                btn.classList.add('copied');
+                showToast(`📋 Copied: ${text.substring(0, 30)}`, 'success');
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            } catch {
+                showToast('Copy failed', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+        
+        // ================================================================
+        //  SINGLE IMAGE EXPORT
+        // ================================================================
+        function exportSingleImage(index) {
+            const recordEl = document.getElementById(`record-${index}`);
+            if (!recordEl) {
+                showToast('Record not found', 'error');
+                return;
+            }
+            
+            // Store the original record for reference
+            const recordData = filteredRecords[index - 1];
+            if (!recordData) {
+                showToast('Record data not found', 'error');
+                return;
+            }
+            
+            showToast('📸 Generating image...', 'info');
+            
+            // Clone the record for clean export
+            const clone = recordEl.cloneNode(true);
+            clone.style.margin = '0';
+            clone.style.borderRadius = '16px';
+            clone.style.background = '#0C1428';
+            clone.style.border = '1px solid rgba(255,255,255,0.06)';
+            clone.style.padding = '24px';
+            clone.style.width = '500px';
+            clone.style.maxWidth = '100%';
+            clone.style.position = 'relative';
+            
+            // Remove the actions button from clone
+            const actions = clone.querySelector('.record-actions');
+            if (actions) actions.remove();
+            
+            // Remove the record number from clone
+            const number = clone.querySelector('.record-number');
+            if (number) number.remove();
+            
+            // Add a header to the clone
+            const headerDiv = document.createElement('div');
+            headerDiv.style.cssText = `
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid rgba(255,255,255,0.04);
+            `;
+            headerDiv.innerHTML = `
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,#6C3CE1,#00D4AA);border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:18px;">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight:700;font-size:16px;color:#FFFFFF;">Abubakar Database</div>
+                        <div style="font-size:9px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:1px;">Premium SIM Information</div>
+                    </div>
+                </div>
+                <div style="font-size:10px;color:rgba(255,255,255,0.2);">
+                    ${new Date().toLocaleString()}
+                </div>
+            `;
+            
+            // Add a footer to the clone
+            const footerDiv = document.createElement('div');
+            footerDiv.style.cssText = `
+                margin-top: 14px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255,255,255,0.04);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 9px;
+                color: rgba(255,255,255,0.15);
+            `;
+            footerDiv.innerHTML = `
+                <span>${BRAND.company} © ${BRAND.year}</span>
+                <span>Record #${index}</span>
+            `;
+            
+            // Insert header and footer
+            clone.insertBefore(headerDiv, clone.firstChild);
+            clone.appendChild(footerDiv);
+            
+            // Create temporary container
+            const tempContainer = document.createElement('div');
+            tempContainer.style.cssText = `
+                position: fixed;
+                top: -9999px;
+                left: -9999px;
+                z-index: -1;
+            `;
+            tempContainer.appendChild(clone);
+            document.body.appendChild(tempContainer);
+            
+            // Use html2canvas to render
+            html2canvas(clone, {
+                scale: 2,
+                backgroundColor: '#0C1428',
+                useCORS: true,
+                logging: false,
+                width: 500,
+                height: clone.scrollHeight
+            }).then(canvas => {
+                // Remove temp container
+                document.body.removeChild(tempContainer);
+                
+                const imageData = canvas.toDataURL('image/png');
+                exportedImageData = imageData;
+                currentExportIndex = index;
+                
+                // Show preview
+                exportPreviewContainer.innerHTML = `<img src="${imageData}" alt="Record #${index}" />`;
+                exportOverlay.classList.add('active');
+                showToast('✅ Image generated!', 'success');
+            }).catch(err => {
+                document.body.removeChild(tempContainer);
+                showToast('Failed to generate image', 'error');
+                console.error(err);
+            });
+        }
+        
+        function closeExportPreview() {
+            exportOverlay.classList.remove('active');
+            exportedImageData = null;
+            currentExportIndex = -1;
+        }
+        
+        function downloadExportedImage() {
+            if (!exportedImageData) {
+                showToast('No image to download', 'error');
+                return;
+            }
+            
+            const link = document.createElement('a');
+            link.download = `Abubakar_Record_${currentExportIndex}_${new Date().toISOString().slice(0,10)}.png`;
+            link.href = exportedImageData;
+            link.click();
+            showToast('📸 Image downloaded!', 'success');
+        }
+        
+        // ================================================================
+        //  PAGINATION
+        // ================================================================
+        function renderPagination(totalPages) {
+            if (totalPages <= 1) { pagination.innerHTML = ''; return; }
+            let html = '';
+            html += `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                <i class="fas fa-chevron-left"></i>
+            </button>`;
+            const pages = [];
+            if (totalPages <= 7) {
+                for (let i = 1; i <= totalPages; i++) pages.push(i);
+            } else {
+                pages.push(1);
+                if (currentPage > 3) pages.push('...');
+                for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {
+                    pages.push(i);
+                }
+                if (currentPage < totalPages - 2) pages.push('...');
+                pages.push(totalPages);
+            }
+            pages.forEach(p => {
+                if (p === '...') {
+                    html += `<button disabled>⋯</button>`;
+                } else {
+                    html += `<button onclick="changePage(${p})" class="${p === currentPage ? 'active' : ''}">${p}</button>`;
+                }
+            });
+            html += `<button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                <i class="fas fa-chevron-right"></i>
+            </button>`;
+            pagination.innerHTML = html;
+        }
+        
+        function changePage(page) {
+            const total = Math.ceil(filteredRecords.length / itemsPerPage);
+            if (page < 1 || page > total) return;
+            currentPage = page;
+            renderRecords();
+            document.querySelector('.results-header').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // ================================================================
+        //  EMPTY STATE
+        // ================================================================
+        function renderEmptyState(title, message) {
+            resultsContainer.innerHTML = `
+                <div class="empty-state">
+                    <div class="icon"><i class="fas fa-search"></i></div>
+                    <h3>${title}</h3>
+                    <p>${message}</p>
+                </div>
+            `;
+            pagination.innerHTML = '';
+            showingCount.textContent = '0';
+        }
+        
+        // ================================================================
+        //  EXPORT FUNCTIONS
+        // ================================================================
+        function exportCSV() {
+            if (filteredRecords.length === 0) { showToast('No data to export', 'error'); return; }
+            const headers = ['Name', 'Mobile', 'CNIC', 'Address', 'Network'];
+            const rows = filteredRecords.map(r => [
+                `"${(r.name || 'N/A').replace(/"/g, '""')}"`,
+                `"${(r.mobile || 'N/A').replace(/"/g, '""')}"`,
+                `"${(r.cnic || 'N/A').replace(/"/g, '""')}"`,
+                `"${(r.address || 'N/A').replace(/"/g, '""')}"`,
+                `"${(r.network || 'N/A').replace(/"/g, '""')}"`
+            ]);
+            const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Abubakar_Data_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📊 CSV exported!', 'success');
+        }
+        
+        function exportExcel() {
+            if (filteredRecords.length === 0) { showToast('No data to export', 'error'); return; }
+            const data = filteredRecords.map(r => ({
+                'Name': r.name || 'N/A',
+                'Mobile': r.mobile || 'N/A',
+                'CNIC': r.cnic || 'N/A',
+                'Address': r.address || 'N/A',
+                'Network': r.network || 'N/A'
+            }));
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.json_to_sheet(data);
+            XLSX.utils.book_append_sheet(wb, ws, 'Abubakar');
+            XLSX.writeFile(wb, `Abubakar_Data_${new Date().toISOString().slice(0,10)}.xlsx`);
+            showToast('📊 Excel exported!', 'success');
+        }
+        
+        function exportPDF() {
+            if (filteredRecords.length === 0) { showToast('No data to export', 'error'); return; }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('l', 'mm', 'a4');
+            doc.setFontSize(20);
+            doc.setTextColor(108, 60, 225);
+            doc.text('Abubakar Database Pro', 20, 20);
+            doc.setFontSize(10);
+            doc.setTextColor(100);
+            doc.text(`Generated: ${new Date().toLocaleString()}`, 20, 28);
+            doc.text(`Total Records: ${filteredRecords.length}`, 20, 34);
+            doc.text(`Brand: ${BRAND.company}`, 20, 40);
+            let y = 50;
+            const headers = ['#', 'Name', 'Mobile', 'CNIC', 'Network'];
+            doc.setFontSize(9);
+            doc.setFont('helvetica', 'bold');
+            headers.forEach((h, i) => { doc.text(h, 15 + (i * 50), y); });
+            doc.setFont('helvetica', 'normal');
+            y += 6;
+            const maxRows = Math.min(filteredRecords.length, 18);
+            for (let i = 0; i < maxRows; i++) {
+                const r = filteredRecords[i];
+                const row = [i + 1, r.name || 'N/A', r.mobile || 'N/A', r.cnic || 'N/A', r.network || 'N/A'];
+                row.forEach((val, j) => { doc.text(String(val).substring(0, 25), 15 + (j * 50), y); });
+                y += 6;
+            }
+            if (filteredRecords.length > 18) {
+                doc.text(`... and ${filteredRecords.length - 18} more records`, 15, y + 6);
+            }
+            doc.setFontSize(8);
+            doc.setTextColor(150);
+            doc.text(`© ${BRAND.year} ${BRAND.company} | Abubakar Database Pro v${BRAND.version}`, 20, 200);
+            doc.save(`Abubakar_Report_${new Date().toISOString().slice(0,10)}.pdf`);
+            showToast('📄 PDF exported!', 'success');
+        }
+        
+        // ================================================================
+        //  CLOCK
+        // ================================================================
+        function updateClock() {
+            const now = new Date();
+            currentTime.textContent = now.toLocaleString('en-US', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                month: 'short', day: 'numeric'
+            });
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+        
+        // ================================================================
+        //  EVENT LISTENERS
+        // ================================================================
+        fetchBtn.addEventListener('click', () => {
+            const query = searchInput.value.trim();
+            if (query) {
+                saveCurrentSearch();
+                fetchData(query);
+            } else {
+                showToast('Please enter a search value', 'error');
+            }
+        });
+        
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = searchInput.value.trim();
+                if (query) {
+                    saveCurrentSearch();
+                    fetchData(query);
+                }
+            }
+        });
+        
+        networkFilter.addEventListener('change', applyFiltersAndRender);
+        cityFilter.addEventListener('change', applyFiltersAndRender);
+        sortFilter.addEventListener('change', applyFiltersAndRender);
+        limitFilter.addEventListener('change', () => {
+            currentPage = 1;
+            applyFiltersAndRender();
+        });
+        
+        // Close overlay on backdrop click
+        exportOverlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeExportPreview();
+            }
+        });
+        
+        // Escape key to close
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && exportOverlay.classList.contains('active')) {
+                closeExportPreview();
+            }
+        });
+        
+        // ================================================================
+        //  KEYBOARD SHORTCUTS
+        // ================================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'S') {
+                e.preventDefault();
+                searchInput.focus();
+                searchInput.select();
+                showToast('🔍 Search focused', 'info');
+            }
+            if (e.ctrlKey && e.shiftKey && e.key === 'E') {
+                e.preventDefault();
+                exportCSV();
+            }
+            if (e.ctrlKey && e.shiftKey && e.key === 'H') {
+                e.preventDefault();
+                showHistory();
+            }
+            if (e.key === 'Escape' && document.activeElement === searchInput) {
+                searchInput.value = '';
+                searchInput.blur();
+                showToast('Cleared', 'info');
+            }
+        });
+        
+        // ================================================================
+        //  INIT
+        // ================================================================
+        searchCountEl.textContent = searchCount;
+        historyCount.textContent = searchHistory.length;
+        if (searchHistory.length > 0) {
+            lastSearch.textContent = new Date(searchHistory[0].timestamp).toLocaleTimeString();
+        }
+        renderSavedSearches();
+        if (searchInput.value.trim()) {
+            setTimeout(() => fetchData(searchInput.value), 500);
+        }
+        
+        // ================================================================
+        //  CONSOLE BRANDING
+        // ================================================================
+        console.log(`%c👑 ${BRAND.name} Pro v${BRAND.version}`, 
+            'font-size:22px; font-weight:900; color:#6C3CE1;');
+        console.log(`%c© ${BRAND.year} ${BRAND.company} | Premium SIM Database`, 
+            'font-size:14px; color:#B8C8E8;');
+        console.log('%c✅ Features: Search • Bulk Upload • Saved Searches • Filters • Export (CSV/Excel/PDF/Image) • Copy • History',
+            'font-size:12px; color:#6A7FA0;');
+        console.log('%c💡 Shortcuts: Ctrl+Shift+S (Search) | Ctrl+Shift+E (Export) | Ctrl+Shift+H (History)',
+            'font-size:12px; color:#6A7FA0;');
+        console.log('%c📸 NEW: Single record image export with premium design!', 
+            'font-size:12px; color:#FFD700;');
+    </script>
+</body>
+</html>
